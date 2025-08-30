@@ -37,38 +37,7 @@
             height: auto;
         }
 
-        .controls {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.7);
-            padding: 15px;
-            border-radius: 10px;
-            display: flex;
-            gap: 10px;
-            z-index: 10;
-        }
-
-        button {
-            background: #007bff;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background 0.3s;
-        }
-
-        button:hover {
-            background: #0056b3;
-        }
-
-        button:disabled {
-            background: #6c757d;
-            cursor: not-allowed;
-        }
+        
 
         .error {
             color: #ff6b6b;
@@ -100,107 +69,15 @@
 </head>
 <body>
     <div class="video-container">
-        <video id="videoPlayer" controls>
+        <video id="videoPlayer" controls preload="metadata">
             <source src="61F4B482-4218-4B6A-899A-2C558BC8A888.mov" type="video/quicktime">
-            <p class="error">Your browser doesn't support HTML5 video or the .mov format.</p>
+            <source src="61F4B482-4218-4B6A-899A-2C558BC8A888.mov" type="video/mp4">
+            <p class="error">Your browser doesn't support HTML5 video or the video format.</p>
         </video>
-        
-        <div class="controls">
-            <button id="playPauseBtn">Play</button>
-            <button id="fullscreenBtn">Enter Fullscreen</button>
-            <button id="autoFullscreenBtn">Auto Fullscreen on Play</button>
-        </div>
     </div>
 
     <script>
         const video = document.getElementById('videoPlayer');
-        const playPauseBtn = document.getElementById('playPauseBtn');
-        const fullscreenBtn = document.getElementById('fullscreenBtn');
-        const autoFullscreenBtn = document.getElementById('autoFullscreenBtn');
-        
-        let autoFullscreen = false;
-
-        // Play/Pause functionality
-        playPauseBtn.addEventListener('click', () => {
-            if (video.paused) {
-                video.play();
-                if (autoFullscreen) {
-                    enterFullscreen();
-                }
-            } else {
-                video.pause();
-            }
-        });
-
-        // Update play/pause button text
-        video.addEventListener('play', () => {
-            playPauseBtn.textContent = 'Pause';
-        });
-
-        video.addEventListener('pause', () => {
-            playPauseBtn.textContent = 'Play';
-        });
-
-        // Fullscreen functionality
-        function enterFullscreen() {
-            if (video.requestFullscreen) {
-                video.requestFullscreen();
-            } else if (video.webkitRequestFullscreen) {
-                video.webkitRequestFullscreen();
-            } else if (video.msRequestFullscreen) {
-                video.msRequestFullscreen();
-            } else if (video.mozRequestFullScreen) {
-                video.mozRequestFullScreen();
-            }
-        }
-
-        function exitFullscreen() {
-            if (document.exitFullscreen) {
-                document.exitFullscreen();
-            } else if (document.webkitExitFullscreen) {
-                document.webkitExitFullscreen();
-            } else if (document.msExitFullscreen) {
-                document.msExitFullscreen();
-            } else if (document.mozCancelFullScreen) {
-                document.mozCancelFullScreen();
-            }
-        }
-
-        fullscreenBtn.addEventListener('click', () => {
-            if (!document.fullscreenElement && 
-                !document.webkitFullscreenElement && 
-                !document.msFullscreenElement && 
-                !document.mozFullScreenElement) {
-                enterFullscreen();
-            } else {
-                exitFullscreen();
-            }
-        });
-
-        // Auto fullscreen toggle
-        autoFullscreenBtn.addEventListener('click', () => {
-            autoFullscreen = !autoFullscreen;
-            autoFullscreenBtn.textContent = autoFullscreen ? 
-                'Auto Fullscreen: ON' : 'Auto Fullscreen on Play';
-            autoFullscreenBtn.style.background = autoFullscreen ? '#28a745' : '#007bff';
-        });
-
-        // Update fullscreen button text
-        document.addEventListener('fullscreenchange', updateFullscreenButton);
-        document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
-        document.addEventListener('msfullscreenchange', updateFullscreenButton);
-        document.addEventListener('mozfullscreenchange', updateFullscreenButton);
-
-        function updateFullscreenButton() {
-            if (document.fullscreenElement || 
-                document.webkitFullscreenElement || 
-                document.msFullscreenElement || 
-                document.mozFullScreenElement) {
-                fullscreenBtn.textContent = 'Exit Fullscreen';
-            } else {
-                fullscreenBtn.textContent = 'Enter Fullscreen';
-            }
-        }
 
         // Handle video loading errors
         video.addEventListener('error', (e) => {
@@ -211,6 +88,7 @@
                 <h3>Error loading video</h3>
                 <p>The video file "61F4B482-4218-4B6A-899A-2C558BC8A888.mov" could not be loaded.</p>
                 <p>Please check if the file exists and is in a supported format.</p>
+                <p>Try refreshing the page or contact support if the issue persists.</p>
             `;
             document.querySelector('.video-container').appendChild(errorDiv);
         });
